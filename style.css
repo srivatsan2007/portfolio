@@ -692,8 +692,61 @@ section {
 
 .project-actions {
     display: flex;
-    gap: 1rem;
+    gap: 1.2rem;
     margin-top: auto;
+    width: 100%;
+}
+
+.project-actions .btn {
+    flex: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    text-align: center;
+    white-space: nowrap;
+    border-radius: 3rem;
+    font-weight: 500;
+}
+
+.project-actions.vibentra-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.project-actions-row {
+    display: flex;
+    gap: 1.2rem;
+    width: 100%;
+}
+
+.project-actions-row .btn {
+    flex: 1;
+}
+
+.btn-apk {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff !important;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.35);
+    width: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.btn-apk:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.7);
+    transform: translateY(-2px);
+    color: #ffffff !important;
+}
+
+.btn-apk i {
+    font-size: 1.6rem;
 }
 
 /* Experience Section */
