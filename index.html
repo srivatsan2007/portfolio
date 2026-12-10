@@ -3,7 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#050505">
     <title>Srivatsan R | Portfolio</title>
     <!-- SEO Meta Tags -->
     <meta name="description"
@@ -15,13 +16,12 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="style.css?v=1.2">
+    <link rel="stylesheet" href="style.css?v=2.0">
 </head>
 
 <body>
@@ -46,20 +46,11 @@
         <div class="scroll-progress-bar" id="scroll-bar"></div>
     </div>
 
-    <!-- Navigation Bar -->
+    <div class="top">
+    <!-- Top banner -->
     <header class="header">
         <a href="#home" class="logo">Srivatsan<span>.R </span></a>
-        <i class="fas fa-bars" id="menu-icon"></i>
-        <nav class="navbar">
-            <a href="#home" class="nav-link active">Home</a>
-            <a href="#about" class="nav-link">About</a>
-            <a href="#education" class="nav-link">Education</a>
-            <a href="#skills" class="nav-link">Skills</a>
-            <a href="#certificates" class="nav-link">Certificates</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#experience" class="nav-link">Experience</a>
-            <a href="#contact" class="nav-link">Contact</a>
-        </nav>
+        <p class="tagline">Building modern web experiences. Turning ideas into reality with design, development, and deployment.</p>
     </header>
 
     <!-- Hero Section -->
@@ -83,12 +74,36 @@
                 <a href="#contact" class="btn btn-outline">Contact Me</a>
             </div>
         </div>
-        <div class="home-img reveal">
-            <div class="img-box">
-                <img src="images/Srivatsan Coat Suit image .jpeg" alt="Profile Image" id="profile-pic">
+        </section>
+
+    <!-- Hanging ID card (elastic lanyard) -->
+    <div class="cardwrap" id="cardwrap">
+        <div class="rig" id="rig">
+            <div class="strap" id="strap"></div>
+            <div class="hang" id="hang">
+                <div class="idcard" id="idcard">
+                    <div class="slot"></div>
+                    <img class="ph" src="images/id-portrait.jpg" alt="Srivatsan R" draggable="false">
+                    <div class="meta"><b>SRIVATSAN R</b><span>Chennai, Tamil Nadu, India</span></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="clip"></div><div class="ring"></div>
             </div>
         </div>
-    </section>
+    </div>
+    </div>
+
+    <!-- Dock navigation -->
+    <nav class="dock" aria-label="Sections">
+        <a href="#home" class="nav-link active" data-label="Home" aria-label="Home"><i class="fas fa-house"></i></a>
+        <a href="#about" class="nav-link" data-label="About" aria-label="About"><i class="fas fa-user"></i></a>
+        <a href="#education" class="nav-link" data-label="Education" aria-label="Education"><i class="fas fa-graduation-cap"></i></a>
+        <a href="#skills" class="nav-link" data-label="Skills" aria-label="Skills"><i class="fas fa-wrench"></i></a>
+        <a href="#certificates" class="nav-link" data-label="Certificates" aria-label="Certificates"><i class="fas fa-certificate"></i></a>
+        <a href="#projects" class="nav-link" data-label="Projects" aria-label="Projects"><i class="fas fa-folder-open"></i></a>
+        <a href="#experience" class="nav-link" data-label="Experience" aria-label="Experience"><i class="fas fa-briefcase"></i></a>
+        <a href="#contact" class="nav-link" data-label="Contact" aria-label="Contact"><i class="fas fa-envelope"></i></a>
+    </nav>
 
     <!-- About Section -->
     <section class="about" id="about">
@@ -163,10 +178,29 @@
 
     <!-- Skills Section -->
     <section class="skills" id="skills">
-        <h2 class="heading reveal">My <span>Skills</span></h2>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="kt-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7f52ff"/><stop offset=".55" stop-color="#c711e1"/><stop offset="1" stop-color="#e44857"/></linearGradient></defs></svg>
+        <p class="sk-path reveal">~/skills</p>
+        <h2 class="heading reveal">Technical <span>Expertise</span></h2>
 
-        <div class="skills-container reveal">
-            <div class="skill-box glass-card">
+        <h3 class="sk-label reveal">Core Technologies</h3>
+        <div class="core-row reveal">
+            <div class="core-tile" title="HTML" style="color:#e44d26"><i class="fab fa-html5"></i></div>
+            <div class="core-tile" title="CSS" style="color:#4a8fe7"><i class="fab fa-css3-alt"></i></div>
+            <div class="core-tile" title="JavaScript" style="color:#f7df1e"><i class="fab fa-js"></i></div>
+            <div class="core-tile" title="Python" style="color:#5fa3d8"><i class="fab fa-python"></i></div>
+            <div class="core-tile" title="Node JS" style="color:#6cc24a"><i class="fab fa-node-js"></i></div>
+            <div class="core-tile" title="Kotlin"><svg class="kt" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 24H0V0h24L12 12z" fill="url(#kt-g)"/></svg></div>
+        </div>
+
+        <div class="sk-tabs reveal" role="tablist" aria-label="Skill categories">
+            <button class="sk-tab active" type="button" role="tab" aria-selected="true" data-cat="frontend">Frontend</button>
+            <button class="sk-tab" type="button" role="tab" aria-selected="false" data-cat="backend">Backend</button>
+            <button class="sk-tab" type="button" role="tab" aria-selected="false" data-cat="mobile">Mobile</button>
+        </div>
+
+        <!-- To add a skill: copy a tile, set data-cat (frontend, backend or mobile) and data-skill, and edit the name and percentage -->
+        <div class="skills-container reveal" id="skills-grid">
+            <div class="skill-box glass-card" data-cat="frontend" data-skill="html">
                 <div class="skill-info">
                     <span><i class="fab fa-html5"></i> HTML</span>
                     <span>95%</span>
@@ -176,7 +210,7 @@
                 </div>
             </div>
 
-            <div class="skill-box glass-card">
+            <div class="skill-box glass-card" data-cat="frontend" data-skill="css">
                 <div class="skill-info">
                     <span><i class="fab fa-css3-alt"></i> CSS</span>
                     <span>90%</span>
@@ -186,7 +220,7 @@
                 </div>
             </div>
 
-            <div class="skill-box glass-card">
+            <div class="skill-box glass-card" data-cat="frontend" data-skill="js">
                 <div class="skill-info">
                     <span><i class="fab fa-js"></i> JavaScript</span>
                     <span>85%</span>
@@ -196,7 +230,7 @@
                 </div>
             </div>
 
-            <div class="skill-box glass-card">
+            <div class="skill-box glass-card" data-cat="backend" data-skill="python">
                 <div class="skill-info">
                     <span><i class="fab fa-python"></i> Python</span>
                     <span>80%</span>
@@ -206,23 +240,38 @@
                 </div>
             </div>
 
-            <div class="skill-box glass-card">
+            <div class="skill-box glass-card" data-cat="backend" data-skill="node">
                 <div class="skill-info">
-                    <span><i class="fas fa-database"></i> Node JS</span>
+                    <span><i class="fab fa-node-js"></i> Node JS</span>
                     <span>75%</span>
                 </div>
                 <div class="progress-line" data-percent="75%">
                     <span></span>
                 </div>
             </div>
+
+            <div class="skill-box glass-card" data-cat="mobile" data-skill="kotlin">
+                <div class="skill-info">
+                    <span><svg class="kt" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 24H0V0h24L12 12z" fill="#fff"/></svg> Kotlin</span>
+                </div>
+            </div>
         </div>
     </section>
+
 
     <!-- Certificates Section -->
     <section class="certificates" id="certificates" style="min-height: auto; padding-top: 5rem; padding-bottom: 5rem;">
         <h2 class="heading reveal" style="margin-bottom: 3rem;">My <span>Certificates</span></h2>
 
-        <div class="projects-container" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem;">
+        <!-- Auto-sliding certificate stack: click the front card to open its Drive link -->
+        <div class="cstage reveal" id="cstage">
+            <div class="cstack" id="cstack" role="region" aria-roledescription="carousel" aria-label="Certificates"></div>
+            <div class="cdots" id="cdots"></div>
+        </div>
+        <noscript><style>.cstage{display:none}.certs-data{display:flex!important;justify-content:center;flex-wrap:wrap;gap:3rem}.certs-data .hidden-project{display:flex!important}</style></noscript>
+
+        <!-- Certificate data (source for the stack above) -->
+        <div class="certs-data" hidden>
             <!-- Certificate 1 -->
             <div class="project-card glass-card reveal" style="max-width: 350px; width: 100%;">
                 <div class="project-img" style="height: 200px;">
@@ -355,16 +404,29 @@
                 </div>
             </div>
         </div>
-        <div class="view-more-container" style="text-align: center; margin-top: 4rem;">
-            <button id="view-more-certs-btn" class="btn">View More Certificates</button>
-        </div>
     </section>
 
     <!-- Projects Section -->
     <section class="projects" id="projects">
         <h2 class="heading reveal">Latest <span>Projects</span></h2>
 
-        <div class="projects-container">
+        <!-- Folder: click to open, click a card for details -->
+        <div class="folder-stage reveal" id="folder-stage">
+            <div class="folder-wrap" id="folder-wrap">
+                <div class="f-tab"><span>Projects</span></div>
+                <div class="f-back"></div>
+                <div class="papers" id="papers"></div>
+                <div class="hrow" id="fcards"><div class="hrow-in" id="hrow-in"></div></div>
+                <button class="hnav hprev" id="hprev" type="button" aria-label="Previous projects" disabled><i class="fas fa-chevron-left"></i></button>
+                <button class="hnav hnext" id="hnext" type="button" aria-label="Next projects"><i class="fas fa-chevron-right"></i></button>
+                <div class="f-front"></div>
+                <button class="f-toggle" id="f-toggle" type="button" aria-expanded="false" aria-controls="fcards" aria-label="Open projects folder"></button>
+            </div>
+        </div>
+        <noscript><style>.folder-stage{display:none}.projects-data{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}.projects-data .hidden-project{display:flex!important}</style></noscript>
+
+        <!-- Project data (source for the folder cards and the detail popup). Optional: add data-features="Feature one|Feature two" to a card to show a features grid in its popup. -->
+        <div class="projects-data" hidden>
             <!-- Project 1 -->
             <div class="project-card glass-card reveal">
                 <div class="project-img">
@@ -434,39 +496,6 @@
             </div>
 
             <!-- Project 3 -->
-            <div class="project-card glass-card reveal">
-                <div class="project-img">
-                    <img src="images/portfolio.png" alt="Project 3">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/portfolio" target="_blank" class="icon-link"><i
-                                    class="fab fa-github"></i></a>
-                            <a href="https://srivatsan-portfolio.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>Portfolio Website</h3>
-                    <p>I designed and developed a personal portfolio website to showcase my skills, education, and
-                        projects through a modern and responsive interface. It includes smooth navigation, animated
-                        sections, and interactive elements. This project enhanced my frontend development skills and
-                        strengthened my ability to create professional, user-focused web experiences.
-                    </p>
-                    <div class="tech-stack">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JS</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/portfolio" target="_blank" class="btn btn-small"><i
-                                class="fab fa-github"></i> GitHub</a>
-                        <a href="https://srivatsan-portfolio.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Project 4 -->
             <div class="project-card glass-card reveal hidden-project">
                 <div class="project-img">
                     <img src="images/resumeai.png" alt="Project 4">
@@ -566,39 +595,6 @@
             <!-- Project 7 -->
             <div class="project-card glass-card reveal hidden-project">
                 <div class="project-img">
-                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Project 7">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/internpe_todolist" target="_blank"
-                                class="icon-link"><i class="fab fa-github"></i></a>
-                            <a href="https://todo-list-srivatsan.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>TO-DO List App</h3>
-                    <p>A simple yet powerful TO-DO list application to manage daily tasks. Features include task
-                        creation, deletion, completion tracking, and persistent storage to keep you organized and
-                        productive.</p>
-                    <div class="tech-stack">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JS</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/internpe_todolist" target="_blank"
-                            class="btn btn-small"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://todo-list-srivatsan.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 8 -->
-            <div class="project-card glass-card reveal hidden-project">
-                <div class="project-img">
                     <img src="images/e-commerce.png" alt="Project 8">
                     <div class="project-overlay">
                         <div class="project-links">
@@ -637,85 +633,7 @@
             <!-- Project 9 -->
             <div class="project-card glass-card reveal hidden-project">
                 <div class="project-img">
-                    <img src="images/calculator.png" alt="Project 9">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/web-calculator" target="_blank"
-                                class="icon-link"><i class="fab fa-github"></i></a>
-                            <a href="https://web-calculator-ten-murex.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>Calculator</h3>
-                    <p>Built a responsive and user-friendly Calculator Web Application using HTML, CSS, and JavaScript.
-                        The project performs basic arithmetic operations such as addition, subtraction, multiplication,
-                        and division with a clean and interactive UI. Implemented dynamic button handling, real-time
-                        display updates, and error handling for invalid inputs. Focused on improving JavaScript DOM
-                        manipulation skills, responsive design, and logical problem-solving while creating a smooth
-                        user experience across different devices.</p>
-                    <div class="tech-stack">
-
-                        <span>HTML</span>
-                        <span>JS</span>
-                        <span>CSS</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/web-calculator" target="_blank"
-                            class="btn btn-small"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://web-calculator-ten-murex.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 10 -->
-            <div class="project-card glass-card reveal hidden-project">
-                <div class="project-img">
-                    <img src="images/game.png" alt="Project 10">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/intern_Game" target="_blank" class="icon-link"><i
-                                    class="fab fa-github"></i></a>
-                            <a href="https://intern-game-gamma.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>Game</h3>
-                    <p>Connect Four Game built using HTML, CSS, and JavaScript!
-                        This project was more than just a game — I created a complete gaming-style web experience with:
-                        ✨ Animated Splash Screen
-                        ✨ Modern Home Page UI
-                        ✨ Two Player & AI Modes
-                        ✨ Settings & Theme Customization
-                        ✨ Sound Effects & Animations
-                        ✨ Score Tracking using Local Storage
-                        Along with Connect Four, I also integrated additional mini games into the platform:
-                        🎯 Tic Tac Toe
-                        🧩 Sudoku Game
-                        🐍 Snake Game</p>
-                    <div class="tech-stack">
-
-                        <span>HTML</span>
-                        <span>JS</span>
-                        <span>CSS</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/intern_Game" target="_blank" class="btn btn-small"><i
-                                class="fab fa-github"></i> GitHub</a>
-                        <a href="https://intern-game-gamma.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 11 -->
-            <div class="project-card glass-card reveal hidden-project">
-                <div class="project-img">
-                    <img src="expense-tracker.png" alt="Project 11">
+                    <img src="images/expense-tracker.png" alt="Project 11">
                     <div class="project-overlay">
                         <div class="project-links">
                             <a href="https://github.com/srivatsan2007/Smart-Expense-Tracker" target="_blank"
@@ -795,9 +713,6 @@
             </div>
 
         </div>
-        <div class="view-more-container" style="text-align: center; margin-top: 4rem;">
-            <button id="view-more-btn" class="btn">View More Projects</button>
-        </div>
     </section>
 
     <!-- Experience Section -->
@@ -828,7 +743,7 @@
                 </div>
             </div>
 
-            <div class="experience-container reveal">
+            
                 <div class="exp-card glass-card">
                     <div class="exp-header">
                         <div class="exp-icon">
@@ -947,7 +862,34 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <script src="script.js?v=1.2"></script>
+    <!-- Project detail popup -->
+    <div class="pm" id="pm" hidden>
+        <div class="pm-backdrop" data-close></div>
+        <div class="pm-panel" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+            <div class="pm-head">
+                <span class="pm-dot"></span>
+                <h3 id="pm-title"></h3>
+                <kbd class="pm-esc">ESC</kbd>
+                <button class="pm-x" id="pm-x" type="button" data-close aria-label="Close"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="pm-body" id="pm-body">
+                <img class="pm-img" id="pm-img" alt="">
+                <p class="pm-desc" id="pm-desc"></p>
+                <h4 class="pm-label">// Tech stack &amp; frameworks</h4>
+                <div class="pm-chips" id="pm-chips"></div>
+                <div id="pm-feat-wrap" hidden>
+                    <h4 class="pm-label">// Core capabilities &amp; features</h4>
+                    <ul class="pm-feat" id="pm-feat"></ul>
+                </div>
+            </div>
+            <div class="pm-foot">
+                <button class="pm-close" type="button" data-close>Close Card</button>
+                <div class="pm-actions" id="pm-actions"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=2.0"></script>
 </body>
 
 </html>
