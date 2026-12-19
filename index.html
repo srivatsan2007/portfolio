@@ -645,9 +645,12 @@
         <div class="proj-grid reveal" id="proj-grid">
             <!-- 01: Bharat Bazaar (Featured) -->
             <article class="proj-card glass-card proj-featured" data-proj-cat="fullstack"
+                data-pm-num="01"
+                data-pm-cat="Full-Stack · E-Commerce"
                 data-pm-title="Bharat Bazaar — Full-Stack E-Commerce"
                 data-pm-img="images/e-commerce.png"
                 data-pm-desc="Production-level full-stack grocery e-commerce platform with integrated online shopping, POS billing, and multi-role business management. Includes secure Firebase Authentication, Owner/Admin/User dashboards, cart &amp; wishlist persistence, delivery tracking, order cancellation &amp; returns, QR/Card/COD payment simulation, and PDF invoice generation."
+                data-pm-highlights="Role-based Owner / Admin / User dashboards|POS billing &amp; PDF invoice generation|Firebase Auth, cart &amp; wishlist sync|Delivery tracking, returns &amp; payments"
                 data-pm-tech="React.js|JavaScript|CSS|Firebase"
                 data-pm-gh="https://github.com/srivatsan2007/bharat-bazaar-ecommerce"
                 data-pm-live="https://bharat-bazaar-ecommerce.vercel.app/">
@@ -679,9 +682,12 @@
 
             <!-- 02: Vibentra (Featured) -->
             <article class="proj-card glass-card proj-featured" data-proj-cat="mobile"
+                data-pm-num="02"
+                data-pm-cat="Android &amp; Desktop App"
                 data-pm-title="Vibentra — Cross-Platform Music Streaming"
                 data-pm-img="images/vibentra.png"
                 data-pm-desc="Ad-free cross-platform music streaming application for Android &amp; Desktop featuring synchronized lyrics, offline downloads, music recognition, Vibe Connect cross-device pairing over local Wi-Fi, and Genius/Wikipedia API insights for high-bitrate playback."
+                data-pm-highlights="Synchronized lyrics &amp; offline downloads|Vibe Connect local Wi-Fi pairing|Genius &amp; Wikipedia API song insights|Ad-free web &amp; Android APK build"
                 data-pm-tech="Capacitor|Node.js|Firebase|JavaScript|Android App"
                 data-pm-gh="https://github.com/srivatsan2007/Vibentra"
                 data-pm-live="https://vibentra-rgaq.vercel.app/"
@@ -904,16 +910,42 @@
             <div class="pm-backdrop" data-proj-close></div>
             <div class="pm-panel">
                 <div class="pm-head">
-                    <span class="pm-dot"></span>
-                    <h3 id="proj-modal-title">Project</h3>
-                    <span class="pm-esc">ESC</span>
-                    <button type="button" class="pm-x" data-proj-close aria-label="Close project details">&times;</button>
+                    <div class="pm-head-info">
+                        <div class="pm-eyebrow">
+                            <span class="pm-dot"></span>
+                            <span id="proj-modal-eyebrow">PROJECT PREVIEW</span>
+                        </div>
+                        <h3 id="proj-modal-title">Project</h3>
+                    </div>
+                    <div class="pm-head-right">
+                        <span class="pm-esc">ESC</span>
+                        <button type="button" class="pm-x" data-proj-close aria-label="Close project details">&times;</button>
+                    </div>
                 </div>
                 <div class="pm-body">
-                    <img id="proj-modal-img" class="pm-img loaded" src="" alt="">
-                    <p id="proj-modal-desc" class="pm-desc"></p>
-                    <p class="pm-label">Tech Stack</p>
-                    <div id="proj-modal-chips" class="pm-chips"></div>
+                    <div class="pm-grid">
+                        <div class="pm-preview-col">
+                            <div class="pm-browser">
+                                <div class="pm-browser-bar">
+                                    <span class="pm-bdot r"></span>
+                                    <span class="pm-bdot y"></span>
+                                    <span class="pm-bdot g"></span>
+                                    <span class="pm-url" id="proj-modal-url">live-preview</span>
+                                </div>
+                                <img id="proj-modal-img" class="pm-img loaded" src="" alt="">
+                            </div>
+                        </div>
+                        <div class="pm-info-col">
+                            <p class="pm-label">Overview</p>
+                            <p id="proj-modal-desc" class="pm-desc"></p>
+                            <div id="proj-modal-feat-wrap" hidden>
+                                <p class="pm-label">Key Highlights</p>
+                                <ul id="proj-modal-feat" class="pm-feat"></ul>
+                            </div>
+                            <p class="pm-label">Tech Stack</p>
+                            <div id="proj-modal-chips" class="pm-chips"></div>
+                        </div>
+                    </div>
                 </div>
                 <div class="pm-foot">
                     <button type="button" class="pm-close" data-proj-close>← Back to projects</button>

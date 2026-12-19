@@ -357,9 +357,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (projModal) {
+        const pmEyebrow = document.getElementById('proj-modal-eyebrow');
+        const pmUrl = document.getElementById('proj-modal-url');
         const pmTitle = document.getElementById('proj-modal-title');
         const pmImg = document.getElementById('proj-modal-img');
         const pmDesc = document.getElementById('proj-modal-desc');
+        const pmFeatWrap = document.getElementById('proj-modal-feat-wrap');
+        const pmFeat = document.getElementById('proj-modal-feat');
         const pmChips = document.getElementById('proj-modal-chips');
         const pmGh = document.getElementById('proj-modal-gh');
         const pmLive = document.getElementById('proj-modal-live');
@@ -368,10 +372,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const openProj = (card, trigger) => {
             lastProjTrigger = trigger;
+            const num = card.dataset.pmNum || (card.querySelector('.proj-num') ? card.querySelector('.proj-num').textContent.trim() : '');
+            const cat = card.dataset.pmCat || (card.querySelector('.proj-cat') ? card.querySelector('.proj-cat').textContent.trim() : 'Project');
+            if (pmEyebrow) pmEyebrow.textContent = (num ? num + ' // ' : '') + cat.toUpperCase();
+            const liveUrl = card.dataset.pmLive || '#';
+            if (pmUrl) {
+                try { pmUrl.textContent = new URL(liveUrl).host; }
+                catch { pmUrl.textContent = 'live-preview'; }
+            }
             pmTitle.textContent = card.dataset.pmTitle || 'Project';
             pmImg.src = card.dataset.pmImg || '';
             pmImg.alt = card.dataset.pmTitle || 'Project screenshot';
             pmDesc.textContent = card.dataset.pmDesc || '';
+            const highlights = (card.dataset.pmHighlights || '').split('|').filter(Boolean);
+            if (pmFeat && pmFeatWrap) {
+                pmFeat.textContent = '';
+                highlights.forEach((h) => {
+                    const li = document.createElement('li');
+                    li.textContent = h;
+                    pmFeat.appendChild(li);
+                });
+                pmFeatWrap.hidden = !highlights.length;
+            }
             pmChips.textContent = '';
             (card.dataset.pmTech || '').split('|').filter(Boolean).forEach((t) => {
                 const sp = document.createElement('span');
@@ -379,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 pmChips.appendChild(sp);
             });
             pmGh.href = card.dataset.pmGh || '#';
-            pmLive.href = card.dataset.pmLive || '#';
+            pmLive.href = liveUrl;
             if (card.dataset.pmApk) {
                 pmApk.href = card.dataset.pmApk;
                 pmApk.hidden = false;
