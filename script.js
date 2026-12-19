@@ -270,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (certModal) {
         const modalImg = document.getElementById('cert-modal-img');
+        const modalTasks = document.getElementById('cert-modal-tasks');
         const modalTitle = document.getElementById('cert-modal-title');
         const modalIssuer = document.getElementById('cert-modal-issuer');
         const modalMeta = document.getElementById('cert-modal-meta');
@@ -278,12 +279,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const openCert = (btn) => {
             lastTrigger = btn;
-            modalImg.src = btn.dataset.certPreview || '';
-            modalImg.alt = btn.dataset.certTitle || 'Certificate preview';
+            const preview = btn.dataset.certPreview || '';
+            const tasks = (btn.dataset.certTasks || '').split('|').filter(Boolean);
+            if (preview) {
+                modalImg.src = preview;
+                modalImg.alt = btn.dataset.certTitle || 'Certificate preview';
+                modalImg.hidden = false;
+            } else {
+                modalImg.removeAttribute('src');
+                modalImg.hidden = true;
+            }
+            if (modalTasks) {
+                modalTasks.textContent = '';
+                tasks.forEach((t) => {
+                    const li = document.createElement('li');
+                    li.textContent = t;
+                    modalTasks.appendChild(li);
+                });
+                modalTasks.hidden = !tasks.length;
+            }
             modalTitle.textContent = btn.dataset.certTitle || 'Certificate';
             modalIssuer.textContent = btn.dataset.certIssuer || '';
             modalMeta.textContent = btn.dataset.certMeta || '';
-            modalLink.href = btn.dataset.certLink || '#';
+            const link = btn.dataset.certLink || '#';
+            modalLink.href = link;
+            modalLink.innerHTML = preview
+                ? '<i class="fab fa-google-drive"></i> Open on Drive ↗'
+                : '<i class="fab fa-linkedin"></i> View on LinkedIn ↗';
             certModal.hidden = false;
             document.body.style.overflow = 'hidden';
         };
@@ -295,7 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (lastTrigger) lastTrigger.focus();
         };
 
-        document.querySelectorAll('[data-cert-preview]').forEach((btn) => {
+        document.querySelectorAll('[data-cert-title]').forEach((btn) => {
             btn.addEventListener('click', () => openCert(btn));
         });
         certModal.querySelectorAll('[data-cert-close]').forEach((el) => {
