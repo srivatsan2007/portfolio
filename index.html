@@ -107,40 +107,52 @@
 
     <!-- About Section -->
     <section class="about" id="about">
+        <p class="sk-path reveal">~/about</p>
         <h2 class="heading reveal">About <span>Me</span></h2>
 
         <div class="about-content">
-            <div class="about-text reveal">
-                <h3>Professional Introduction</h3>
-                <p>I am a motivated Computer Science Engineering student at SRM Easwari Engineering College with a
-                    strong interest in web development and modern user interface design. I enjoy building responsive and
-                    user-friendly websites that combine creativity with efficient functionality.
+            <div class="about-left reveal">
+                <div class="about-text glass-card">
+                    <h3>Professional Introduction</h3>
+                    <p>I am a motivated Computer Science Engineering student at SRM Easwari Engineering College with a
+                        strong interest in web development and modern user interface design. I enjoy building responsive
+                        and user-friendly websites that combine creativity with efficient functionality.</p>
+                    <p>So far, I have built 8+ academic and personal projects spanning frontend web apps, interactive
+                        tools, and mobile apps, strengthening my skills in HTML, CSS, JavaScript, Python, React, and
+                        MySQL.</p>
+                    <p>I am passionate about continuously learning new technologies, sharpening my problem-solving
+                        abilities, and contributing to meaningful real-world software engineering projects.</p>
+                </div>
 
-                    So far, I have successfully completed 5 academic and personal projects, which helped me strengthen
-                    my technical skills in HTML, CSS, JavaScript, Python, and MySQL. Through these projects, I have
-                    gained hands-on experience in developing structured web applications and improving overall user
-                    experience.
-
-                    I am passionate about continuously learning new technologies, improving my problem-solving
-                    abilities, and building impactful digital solutions. My goal is to grow as a skilled developer and
-                    contribute to meaningful real-world projects in the field of software development.</p>
+                <ul class="about-meta glass-card">
+                    <li><span>Degree</span><strong>B.E., Computer Science and Engineering</strong></li>
+                    <li><span>Institution</span><strong>SRM Easwari Engineering College, Chennai</strong></li>
+                    <li><span>Duration</span><strong>2025 – 2029 (Expected)</strong></li>
+                    <li><span>Location</span><strong>Chennai, Tamil Nadu, India</strong></li>
+                    <li><span>Languages</span><strong>English, Tamil</strong></li>
+                </ul>
             </div>
 
             <div class="stats-container reveal">
                 <div class="stat-box glass-card">
                     <i class="fas fa-project-diagram"></i>
-                    <h3 class="counter" data-target="15">0</h3>
+                    <h3 class="counter" data-target="8">0</h3>
                     <p>Projects Completed</p>
+                </div>
+                <div class="stat-box glass-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3 class="counter" data-target="6">0</h3>
+                    <p>Verified Certifications</p>
+                </div>
+                <div class="stat-box glass-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3 class="counter" data-target="2">0</h3>
+                    <p>Internships Completed</p>
                 </div>
                 <div class="stat-box glass-card">
                     <i class="fas fa-code"></i>
                     <h3 class="counter" data-target="10">0</h3>
                     <p>Technologies Known</p>
-                </div>
-                <div class="stat-box glass-card">
-                    <i class="fas fa-briefcase"></i>
-                    <h3 class="counter" data-target="1">0</h3>
-                    <p>Internship Experience</p>
                 </div>
             </div>
         </div>
@@ -260,147 +272,191 @@
 
 
     <!-- Certificates Section -->
-    <section class="certificates" id="certificates" style="min-height: auto; padding-top: 5rem; padding-bottom: 5rem;">
-        <h2 class="heading reveal" style="margin-bottom: 3rem;">My <span>Certificates</span></h2>
-
-        <!-- Auto-sliding certificate stack: click the front card to open its Drive link -->
-        <div class="cstage reveal" id="cstage">
-            <div class="cstack" id="cstack" role="region" aria-roledescription="carousel" aria-label="Certificates"></div>
-            <div class="cdots" id="cdots"></div>
+    <section class="certificates" id="certificates">
+        <p class="sk-path reveal">~/certificates</p>
+        <div class="cert-head reveal">
+            <h2 class="heading">My <span>Certificates</span></h2>
+            <a href="https://www.linkedin.com/in/srivatsan-r-52b235381" target="_blank" rel="noopener"
+                class="btn btn-small cert-linkedin"><i class="fab fa-linkedin"></i> LinkedIn Credentials ↗</a>
         </div>
-        <noscript><style>.cstage{display:none}.certs-data{display:flex!important;justify-content:center;flex-wrap:wrap;gap:3rem}.certs-data .hidden-project{display:flex!important}</style></noscript>
 
-        <!-- Certificate data (source for the stack above) -->
-        <div class="certs-data" hidden>
+        <div class="sk-tabs cert-filters reveal" role="tablist" aria-label="Filter certificates">
+            <button type="button" class="sk-tab cert-filter active" data-filter="all" role="tab" aria-selected="true">All (6)</button>
+            <button type="button" class="sk-tab cert-filter" data-filter="nptel" role="tab" aria-selected="false">NPTEL (2)</button>
+            <button type="button" class="sk-tab cert-filter" data-filter="cybersecurity" role="tab" aria-selected="false">Cybersecurity (3)</button>
+            <button type="button" class="sk-tab cert-filter" data-filter="dsa" role="tab" aria-selected="false">DSA (1)</button>
+        </div>
+
+        <div class="cert-grid reveal" id="cert-grid">
             <!-- Certificate 1 -->
-            <div class="project-card glass-card reveal" style="max-width: 350px; width: 100%;">
-                <div class="project-img" style="height: 200px;">
-                    <img src="images/NPTEL1.png" alt="NPTEL Certificate 1">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://drive.google.com/file/d/1OctUemMARlWUYC6d5A-2EV_NnDZx1yau/view?usp=sharing"
-                                target="_blank" class="icon-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
+            <article class="cert-card glass-card" data-category="nptel">
+                <button type="button" class="cert-thumb" data-cert-preview="images/NPTEL1.png"
+                    data-cert-title="The Joy of Computing using Python"
+                    data-cert-issuer="NPTEL · IIT Madras"
+                    data-cert-meta="Jan–Apr 2026 · 12 Weeks · 58% · 4 Credits"
+                    data-cert-link="https://drive.google.com/file/d/1OctUemMARlWUYC6d5A-2EV_NnDZx1yau/view?usp=sharing"
+                    aria-label="Preview The Joy of Computing using Python certificate">
+                    <img src="images/NPTEL1.png" alt="NPTEL certificate for The Joy of Computing using Python" loading="lazy">
+                    <span class="cert-zoom"><i class="fas fa-expand"></i> Preview</span>
+                </button>
+                <div class="cert-body">
+                    <div class="cert-meta-top">
+                        <span class="cert-issuer">NPTEL · IIT Madras</span>
+                        <span class="cert-date">Jan–Apr 2026</span>
                     </div>
-                </div>
-                <div class="project-content" style="text-align: center;">
-                    <h3>NPTEL Certificate 1</h3>
-                    <p>Successfully completed the required training and demonstrated proficiency. Click the link below
-                        to view the official certificate on Google Drive.</p>
-                    <div class="project-actions" style="justify-content: center; margin-top: 1.5rem;">
+                    <h3>The Joy of Computing using Python</h3>
+                    <p class="cert-detail">12-week course · Score: 58% · 4 credits recommended</p>
+                    <div class="cert-actions">
                         <a href="https://drive.google.com/file/d/1OctUemMARlWUYC6d5A-2EV_NnDZx1yau/view?usp=sharing"
-                            target="_blank" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
+                            target="_blank" rel="noopener" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Certificate 2 -->
-            <div class="project-card glass-card reveal" style="max-width: 350px; width: 100%;">
-                <div class="project-img" style="height: 200px;">
-                    <img src="images/NPTEL2.png" alt="NPTEL Certificate 2">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://drive.google.com/file/d/1zS08MVNkp7PYGEDWPPrIwQeJVoC4BDCu/view?usp=sharing"
-                                target="_blank" class="icon-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
+            <article class="cert-card glass-card" data-category="nptel">
+                <button type="button" class="cert-thumb" data-cert-preview="images/NPTEL2.png"
+                    data-cert-title="Enhancing Soft Skills and Personality"
+                    data-cert-issuer="NPTEL · IIT Kanpur"
+                    data-cert-meta="Feb–Apr 2026 · 8 Weeks · 55% · 3 Credits"
+                    data-cert-link="https://drive.google.com/file/d/1zS08MVNkp7PYGEDWPPrIwQeJVoC4BDCu/view?usp=sharing"
+                    aria-label="Preview Enhancing Soft Skills and Personality certificate">
+                    <img src="images/NPTEL2.png" alt="NPTEL certificate for Enhancing Soft Skills and Personality" loading="lazy">
+                    <span class="cert-zoom"><i class="fas fa-expand"></i> Preview</span>
+                </button>
+                <div class="cert-body">
+                    <div class="cert-meta-top">
+                        <span class="cert-issuer">NPTEL · IIT Kanpur</span>
+                        <span class="cert-date">Feb–Apr 2026</span>
                     </div>
-                </div>
-                <div class="project-content" style="text-align: center;">
-                    <h3>NPTEL Certificate 2</h3>
-                    <p>Successfully completed the required training and demonstrated proficiency. Click the link below
-                        to view the official certificate on Google Drive.</p>
-                    <div class="project-actions" style="justify-content: center; margin-top: 1.5rem;">
+                    <h3>Enhancing Soft Skills and Personality</h3>
+                    <p class="cert-detail">8-week course · Score: 55% · 3 credits recommended</p>
+                    <div class="cert-actions">
                         <a href="https://drive.google.com/file/d/1zS08MVNkp7PYGEDWPPrIwQeJVoC4BDCu/view?usp=sharing"
-                            target="_blank" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
+                            target="_blank" rel="noopener" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Certificate 3 -->
-            <div class="project-card glass-card reveal hidden-project" style="max-width: 350px; width: 100%;">
-                <div class="project-img" style="height: 200px;">
-                    <img src="images/network-defense.png" alt="Network Defense Certificate">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
-                                target="_blank" class="icon-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
+            <article class="cert-card glass-card" data-category="cybersecurity">
+                <button type="button" class="cert-thumb" data-cert-preview="images/network-defense.png"
+                    data-cert-title="Network Defense"
+                    data-cert-issuer="Cisco Networking Academy · EEC"
+                    data-cert-meta="28 May 2026 · Cert ID: a42ce5b5-36e7-47c6-a75a-a2d9aca185fb"
+                    data-cert-link="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
+                    aria-label="Preview Network Defense certificate">
+                    <img src="images/network-defense.png" alt="Cisco Networking Academy Network Defense certificate" loading="lazy">
+                    <span class="cert-zoom"><i class="fas fa-expand"></i> Preview</span>
+                </button>
+                <div class="cert-body">
+                    <div class="cert-meta-top">
+                        <span class="cert-issuer">Cisco Networking Academy</span>
+                        <span class="cert-date">28 May 2026</span>
                     </div>
-                </div>
-                <div class="project-content" style="text-align: center;">
-                    <h3>Network Defense Certificate</h3>
-                    <p>Successfully completed the required training and demonstrated proficiency. Click the link below
-                        to view the official certificate on Google Drive.</p>
-                    <div class="project-actions" style="justify-content: center; margin-top: 1.5rem;">
+                    <h3>Network Defense</h3>
+                    <p class="cert-detail">Offered by Easwari Engineering College · ID: a42ce5b5…</p>
+                    <div class="cert-actions">
                         <a href="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
-                            target="_blank" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
+                            target="_blank" rel="noopener" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Certificate 4 -->
-            <div class="project-card glass-card reveal hidden-project" style="max-width: 350px; width: 100%;">
-                <div class="project-img" style="height: 200px;">
-                    <img src="images/data-structure.png" alt="Data Structures Certificate">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
-                                target="_blank" class="icon-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
+            <article class="cert-card glass-card" data-category="dsa">
+                <button type="button" class="cert-thumb" data-cert-preview="images/data-structure.png"
+                    data-cert-title="Data Structures & Algorithms in Python"
+                    data-cert-issuer="Simplilearn SkillUP"
+                    data-cert-meta="28 May 2026 · Code: 10278400"
+                    data-cert-link="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
+                    aria-label="Preview Data Structures and Algorithms in Python certificate">
+                    <img src="images/data-structure.png" alt="Simplilearn Data Structures and Algorithms in Python certificate" loading="lazy">
+                    <span class="cert-zoom"><i class="fas fa-expand"></i> Preview</span>
+                </button>
+                <div class="cert-body">
+                    <div class="cert-meta-top">
+                        <span class="cert-issuer">Simplilearn SkillUP</span>
+                        <span class="cert-date">28 May 2026</span>
                     </div>
-                </div>
-                <div class="project-content" style="text-align: center;">
-                    <h3>Data Structures Certificate</h3>
-                    <p>Successfully completed the required training and demonstrated proficiency. Click the link below
-                        to view the official certificate on Google Drive.</p>
-                    <div class="project-actions" style="justify-content: center; margin-top: 1.5rem;">
+                    <h3>Data Structures &amp; Algorithms in Python</h3>
+                    <p class="cert-detail">Certificate of Completion · Code: 10278400</p>
+                    <div class="cert-actions">
                         <a href="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
-                            target="_blank" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
+                            target="_blank" rel="noopener" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Certificate 5 -->
-            <div class="project-card glass-card reveal hidden-project" style="max-width: 350px; width: 100%;">
-                <div class="project-img" style="height: 200px;">
-                    <img src="images/endpoint.png" alt="Endpoint Protection Certificate">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
-                                target="_blank" class="icon-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
+            <article class="cert-card glass-card" data-category="cybersecurity">
+                <button type="button" class="cert-thumb" data-cert-preview="images/endpoint.png"
+                    data-cert-title="Endpoint Security"
+                    data-cert-issuer="Cisco Networking Academy · EEC"
+                    data-cert-meta="23 May 2026 · Cert ID: a69e285a-e03b-4394-84d9-4f8f1ea9305c"
+                    data-cert-link="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
+                    aria-label="Preview Endpoint Security certificate">
+                    <img src="images/endpoint.png" alt="Cisco Networking Academy Endpoint Security certificate" loading="lazy">
+                    <span class="cert-zoom"><i class="fas fa-expand"></i> Preview</span>
+                </button>
+                <div class="cert-body">
+                    <div class="cert-meta-top">
+                        <span class="cert-issuer">Cisco Networking Academy</span>
+                        <span class="cert-date">23 May 2026</span>
                     </div>
-                </div>
-                <div class="project-content" style="text-align: center;">
-                    <h3>Endpoint Protection Certificate</h3>
-                    <p>Successfully completed the required training and demonstrated proficiency. Click the link below
-                        to view the official certificate on Google Drive.</p>
-                    <div class="project-actions" style="justify-content: center; margin-top: 1.5rem;">
+                    <h3>Endpoint Security</h3>
+                    <p class="cert-detail">Offered by Easwari Engineering College · ID: a69e285a…</p>
+                    <div class="cert-actions">
                         <a href="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
-                            target="_blank" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
+                            target="_blank" rel="noopener" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Certificate 6 -->
-            <div class="project-card glass-card reveal hidden-project" style="max-width: 350px; width: 100%;">
-                <div class="project-img" style="height: 200px;">
-                    <img src="images/cybersecurity.png" alt="Cybersecurity Certificate">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
-                                target="_blank" class="icon-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
+            <article class="cert-card glass-card" data-category="cybersecurity">
+                <button type="button" class="cert-thumb" data-cert-preview="images/cybersecurity.png"
+                    data-cert-title="Introduction to Cybersecurity Awareness"
+                    data-cert-issuer="HP LIFE · HP Foundation"
+                    data-cert-meta="9 Dec 2025 · Serial: 28705ae3-e69a-4703-bca2-7c45cb572ee4"
+                    data-cert-link="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
+                    aria-label="Preview Introduction to Cybersecurity Awareness certificate">
+                    <img src="images/cybersecurity.png" alt="HP LIFE Introduction to Cybersecurity Awareness certificate" loading="lazy">
+                    <span class="cert-zoom"><i class="fas fa-expand"></i> Preview</span>
+                </button>
+                <div class="cert-body">
+                    <div class="cert-meta-top">
+                        <span class="cert-issuer">HP LIFE · HP Foundation</span>
+                        <span class="cert-date">9 Dec 2025</span>
+                    </div>
+                    <h3>Introduction to Cybersecurity Awareness</h3>
+                    <p class="cert-detail">HP LIFE Online Course · Serial: 28705ae3…</p>
+                    <div class="cert-actions">
+                        <a href="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
+                            target="_blank" rel="noopener" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
                     </div>
                 </div>
-                <div class="project-content" style="text-align: center;">
-                    <h3>Cybersecurity Certificate</h3>
-                    <p>Successfully completed the required training and demonstrated proficiency. Click the link below
-                        to view the official certificate on Google Drive.</p>
-                    <div class="project-actions" style="justify-content: center; margin-top: 1.5rem;">
-                        <a href="https://drive.google.com/drive/u/0/folders/12neNIV9wjV2vk6fhe393bEDjnSh2pelI"
-                            target="_blank" class="btn btn-small"><i class="fab fa-google-drive"></i> View on Drive</a>
+            </article>
+        </div>
+
+        <!-- Certificate Lightbox Modal -->
+        <div class="cert-modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+            <div class="cert-modal-backdrop" data-cert-close></div>
+            <div class="cert-modal-panel">
+                <div class="cert-modal-head">
+                    <div>
+                        <span class="cert-issuer" id="cert-modal-issuer"></span>
+                        <h3 id="cert-modal-title">Certificate</h3>
                     </div>
+                    <button type="button" class="pm-x" data-cert-close aria-label="Close preview">&times;</button>
+                </div>
+                <div class="cert-modal-body">
+                    <img id="cert-modal-img" src="" alt="">
+                    <p class="cert-modal-meta" id="cert-modal-meta"></p>
+                </div>
+                <div class="cert-modal-foot">
+                    <button type="button" class="pm-close" data-cert-close>Close [ESC]</button>
+                    <a id="cert-modal-link" href="#" target="_blank" rel="noopener" class="btn btn-small"><i class="fab fa-google-drive"></i> Open on Drive ↗</a>
                 </div>
             </div>
         </div>
@@ -408,310 +464,302 @@
 
     <!-- Projects Section -->
     <section class="projects" id="projects">
-        <h2 class="heading reveal">Latest <span>Projects</span></h2>
-
-        <!-- Folder: click to open, click a card for details -->
-        <div class="folder-stage reveal" id="folder-stage">
-            <div class="folder-wrap" id="folder-wrap">
-                <div class="f-tab"><span>Projects</span></div>
-                <div class="f-back"></div>
-                <div class="papers" id="papers"></div>
-                <div class="hrow" id="fcards"><div class="hrow-in" id="hrow-in"></div></div>
-                <button class="hnav hprev" id="hprev" type="button" aria-label="Previous projects" disabled><i class="fas fa-chevron-left"></i></button>
-                <button class="hnav hnext" id="hnext" type="button" aria-label="Next projects"><i class="fas fa-chevron-right"></i></button>
-                <div class="f-front"></div>
-                <button class="f-toggle" id="f-toggle" type="button" aria-expanded="false" aria-controls="fcards" aria-label="Open projects folder"></button>
-            </div>
+        <p class="sk-path reveal">~/projects</p>
+        <div class="proj-head reveal">
+            <h2 class="heading">Latest <span>Projects</span></h2>
+            <a href="https://github.com/srivatsan2007" target="_blank" rel="noopener"
+                class="btn btn-small proj-gh-link"><i class="fab fa-github"></i> All Repos ↗</a>
         </div>
-        <noscript><style>.folder-stage{display:none}.projects-data{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}.projects-data .hidden-project{display:flex!important}</style></noscript>
 
-        <!-- Project data (source for the folder cards and the detail popup). Optional: add data-features="Feature one|Feature two" to a card to show a features grid in its popup. -->
-        <div class="projects-data" hidden>
-            <!-- Project 1 -->
-            <div class="project-card glass-card reveal">
-                <div class="project-img">
-                    <img src="images/habit-tracker.png" alt="Project 1">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/Habit-Tracker" target="_blank"
-                                class="icon-link"><i class="fab fa-github"></i></a>
-                            <a href="https://habit-tracker-cyan-ten.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>Habit Tracker</h3>
-                    <p>Habit Tracker web application that helps users manage daily routines and improve productivity by
-                        tracking task completion consistently. The application includes an interactive interface,
-                        progress tracking features, and responsive design. This project enhanced my skills in HTML, CSS,
-                        JavaScript, and building structured, user-friendly web applications.</p>
-                    <div class="tech-stack">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JS</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/Habit-Tracker" target="_blank"
-                            class="btn btn-small"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://habit-tracker-cyan-ten.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
+        <div class="sk-tabs proj-filters reveal" role="tablist" aria-label="Filter projects">
+            <button type="button" class="sk-tab proj-filter active" data-proj-filter="all" role="tab" aria-selected="true">All (8)</button>
+            <button type="button" class="sk-tab proj-filter" data-proj-filter="fullstack" role="tab" aria-selected="false">Full-Stack (2)</button>
+            <button type="button" class="sk-tab proj-filter" data-proj-filter="web" role="tab" aria-selected="false">Web Apps (5)</button>
+            <button type="button" class="sk-tab proj-filter" data-proj-filter="mobile" role="tab" aria-selected="false">Mobile App (1)</button>
+        </div>
 
-            <!-- Project 2 -->
-            <div class="project-card glass-card reveal">
-                <div class="project-img">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                        alt="Project 2">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/weather-app" target="_blank" class="icon-link"><i
-                                    class="fab fa-github"></i></a>
-                            <a href="https://weather-app-mewp.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
+        <div class="proj-grid reveal" id="proj-grid">
+            <!-- 01: Bharat Bazaar (Featured) -->
+            <article class="proj-card glass-card proj-featured" data-proj-cat="fullstack"
+                data-pm-title="Bharat Bazaar — Full-Stack E-Commerce"
+                data-pm-img="images/e-commerce.png"
+                data-pm-desc="Production-level full-stack grocery e-commerce platform with integrated online shopping, POS billing, and multi-role business management. Includes secure Firebase Authentication, Owner/Admin/User dashboards, cart &amp; wishlist persistence, delivery tracking, order cancellation &amp; returns, QR/Card/COD payment simulation, and PDF invoice generation."
+                data-pm-tech="React.js|JavaScript|CSS|Firebase"
+                data-pm-gh="https://github.com/srivatsan2007/bharat-bazaar-ecommerce"
+                data-pm-live="https://bharat-bazaar-ecommerce.vercel.app/">
+                <div class="proj-thumb">
+                    <img src="images/e-commerce.png" alt="Bharat Bazaar e-commerce platform screenshot" loading="lazy">
+                    <span class="proj-num">01</span>
+                    <span class="proj-badge">Featured</span>
+                    <div class="proj-overlay">
+                        <a href="https://github.com/srivatsan2007/bharat-bazaar-ecommerce" target="_blank" rel="noopener" class="icon-link" aria-label="Bharat Bazaar GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://bharat-bazaar-ecommerce.vercel.app/" target="_blank" rel="noopener" class="icon-link" aria-label="Bharat Bazaar Live Demo"><i class="fas fa-external-link-alt"></i></a>
                     </div>
                 </div>
-                <div class="project-content">
-                    <h3>Weather App</h3>
-                    <p>I developed a Weather App that provides real-time weather updates based on user location or city
-                        search. It displays temperature, humidity, and weather conditions through a clean, responsive
-                        interface. This project strengthened my skills in JavaScript, API integration, and designing
-                        interactive applications with dynamic data handling and user-friendly layouts.</p>
-                    <div class="tech-stack">
-
-                        <span>API</span>
-                        <span>JS</span>
-                        <span>CSS</span>
+                <div class="proj-body">
+                    <div class="proj-top">
+                        <span class="proj-cat">Full-Stack · E-Commerce</span>
                     </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/weather-app" target="_blank" class="btn btn-small"><i
-                                class="fab fa-github"></i> GitHub</a>
-                        <a href="https://weather-app-mewp.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 3 -->
-            <div class="project-card glass-card reveal hidden-project">
-                <div class="project-img">
-                    <img src="images/resumeai.png" alt="Project 4">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/YOUR_PROJECT_LINK" target="_blank" class="icon-link"><i
-                                    class="fab fa-github"></i></a>
-                            <a href="https://resumeai-virid.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>ATS Friendly Resume Builder</h3>
-                    <p>I created an ATS-Friendly Resume Builder that helps users generate structured, professional
-                        resumes optimized for applicant tracking systems. The application allows easy input, formatting,
-                        and downloadable output. This project improved my skills in form handling, responsive UI design,
-                        JavaScript functionality, and building practical tools that solve real-world problems
-                        effectively.
-                    </p>
-                    <div class="tech-stack">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JS</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/YOUR_PROJECT_LINK" target="_blank" class="btn btn-small"><i
-                                class="fab fa-github"></i> GitHub</a>
-                        <a href="https://resumeai-virid.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Project 5 -->
-            <div class="project-card glass-card reveal hidden-project">
-                <div class="project-img">
-                    <img src="images/student-cpa calculator.png" alt="Project 5">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/student-gpa-calculator" target="_blank"
-                                class="icon-link"><i class="fab fa-github"></i></a>
-                            <a href="https://student-gpa-calculator.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>Student CGPA / GPA Calculator </h3>
-                    <p>Built a responsive Student Grade, GPA, and CGPA Calculator using HTML, CSS, and JavaScript
-                        featuring an animated splash screen, dynamic subject input, credit-based GPA computation, and
-                        multi-semester CGPA tracking. Implemented validation, dark mode toggle, and interactive progress
-                        indicators to create a practical academic performance tracking tool for students..
-                    </p>
-                    <div class="tech-stack">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JS</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/student-gpa-calculator" target="_blank"
-                            class="btn btn-small"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://student-gpa-calculator.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Project 6 -->
-            <div class="project-card glass-card reveal hidden-project">
-                <div class="project-img">
-                    <img src="images/vetri-tamil-nadu.png" alt="Project 6">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/Vetri-Tamil-Nadu-App" target="_blank"
-                                class="icon-link"><i class="fab fa-github"></i></a>
-                            <a href="https://vetri-tamil-nadu-app.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>Vetri Tamil Nadu App</h3>
-                    <p>A comprehensive application designed for Vetri Tamil Nadu. This platform provides users with
-                        essential services, information, and a seamless digital experience tailored to local needs.</p>
-                    <div class="tech-stack">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JS</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/Vetri-Tamil-Nadu-App" target="_blank"
-                            class="btn btn-small"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://vetri-tamil-nadu-app.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Project 7 -->
-            <div class="project-card glass-card reveal hidden-project">
-                <div class="project-img">
-                    <img src="images/e-commerce.png" alt="Project 8">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/bharat-bazaar-ecommerce" target="_blank"
-                                class="icon-link"><i class="fab fa-github"></i></a>
-                            <a href="https://bharat-bazaar-ecommerce.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
                     <h3>Bharat Bazaar</h3>
-                    <p>Built BharatBazaar — a production-level full stack grocery e-commerce platform with integrated
-                        online shopping, POS billing,
-                        and multi-role business management system. Developed a modern and responsive user experience
-                        with secure Firebase Authentication,
-                        role-based dashboards (Owner/Admin/User), grocery-focused shopping flow, cart & wishlist
-                        persistence, delivery tracking, address
-                        management, order cancellation & return system, QR/Card/COD payment simulation, and invoice
-                        generation with PDF support. </p>
+                    <p>Full-stack grocery e-commerce platform with POS billing, role-based dashboards, Firebase Auth, delivery tracking, and PDF invoicing.</p>
                     <div class="tech-stack">
-
-                        <span>REACT.JS</span>
-                        <span>JS</span>
-                        <span>CSS</span>
+                        <span>React.js</span><span>JavaScript</span><span>CSS</span><span>Firebase</span>
                     </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/bharat-bazaar-ecommerce" target="_blank"
-                            class="btn btn-small"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://bharat-bazaar-ecommerce.vercel.app/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
+                    <div class="proj-actions">
+                        <a href="https://bharat-bazaar-ecommerce.vercel.app/" target="_blank" rel="noopener" class="btn btn-small"><i class="fas fa-play"></i> Live Demo</a>
+                        <a href="https://github.com/srivatsan2007/bharat-bazaar-ecommerce" target="_blank" rel="noopener" class="btn btn-small btn-secondary"><i class="fab fa-github"></i> GitHub</a>
+                        <button type="button" class="proj-more" data-proj-open>Details →</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 02: Vibentra (Featured) -->
+            <article class="proj-card glass-card proj-featured" data-proj-cat="mobile"
+                data-pm-title="Vibentra — Where Music Connects"
+                data-pm-img="images/vibentra.png"
+                data-pm-desc="Modern ad-free music streaming web &amp; Android application focused on a seamless, distraction-free listening experience. Features intuitive music discovery, smooth playback controls, responsive design, and secure user authentication."
+                data-pm-tech="HTML|CSS|JavaScript|Android App"
+                data-pm-gh="https://github.com/srivatsan2007/Vibentra"
+                data-pm-live="https://vibentra.vercel.app/"
+                data-pm-apk="app-debug.apk">
+                <div class="proj-thumb">
+                    <img src="images/vibentra.png" alt="Vibentra music streaming app screenshot" loading="lazy">
+                    <span class="proj-num">02</span>
+                    <span class="proj-badge">Featured · APK</span>
+                    <div class="proj-overlay">
+                        <a href="https://github.com/srivatsan2007/Vibentra" target="_blank" rel="noopener" class="icon-link" aria-label="Vibentra GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://vibentra.vercel.app/" target="_blank" rel="noopener" class="icon-link" aria-label="Vibentra Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-top">
+                        <span class="proj-cat">Web &amp; Android App</span>
+                    </div>
+                    <h3>Vibentra — Where music connects</h3>
+                    <p>Ad-free music streaming app with music discovery, clean playback controls, secure auth, and a downloadable Android APK.</p>
+                    <div class="tech-stack">
+                        <span>HTML</span><span>CSS</span><span>JS</span><span>Android App</span>
+                    </div>
+                    <div class="proj-actions">
+                        <a href="https://vibentra.vercel.app/" target="_blank" rel="noopener" class="btn btn-small"><i class="fas fa-play"></i> Live Demo</a>
+                        <a href="app-debug.apk" download="app-debug.apk" class="btn btn-small btn-secondary"><i class="fab fa-android"></i> APK</a>
+                        <button type="button" class="proj-more" data-proj-open>Details →</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 03: Smart Expense Tracker -->
+            <article class="proj-card glass-card" data-proj-cat="fullstack"
+                data-pm-title="Smart Expense Tracker"
+                data-pm-img="images/expense-tracker.png"
+                data-pm-desc="Full-stack Smart Expense Tracker web application that helps families, friends splitting trip costs, students, and professionals track, organize, and analyze their spending in one clean dashboard powered by Firebase."
+                data-pm-tech="HTML|CSS|JavaScript|Firebase"
+                data-pm-gh="https://github.com/srivatsan2007/Smart-Expense-Tracker"
+                data-pm-live="https://smart-expense-tracker-27pg.onrender.com/">
+                <div class="proj-thumb">
+                    <img src="images/expense-tracker.png" alt="Smart Expense Tracker screenshot" loading="lazy">
+                    <span class="proj-num">03</span>
+                    <div class="proj-overlay">
+                        <a href="https://github.com/srivatsan2007/Smart-Expense-Tracker" target="_blank" rel="noopener" class="icon-link" aria-label="Smart Expense Tracker GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://smart-expense-tracker-27pg.onrender.com/" target="_blank" rel="noopener" class="icon-link" aria-label="Smart Expense Tracker Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-top"><span class="proj-cat">Full-Stack · Finance</span></div>
+                    <h3>Smart Expense Tracker</h3>
+                    <p>Track, organize, and analyze monthly budgets, trip splits, and daily spending with Firebase sync.</p>
+                    <div class="tech-stack">
+                        <span>HTML</span><span>CSS</span><span>JS</span><span>Firebase</span>
+                    </div>
+                    <div class="proj-actions">
+                        <a href="https://smart-expense-tracker-27pg.onrender.com/" target="_blank" rel="noopener" class="btn btn-small"><i class="fas fa-play"></i> Live</a>
+                        <a href="https://github.com/srivatsan2007/Smart-Expense-Tracker" target="_blank" rel="noopener" class="btn btn-small btn-secondary"><i class="fab fa-github"></i> Code</a>
+                        <button type="button" class="proj-more" data-proj-open>Details →</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 04: Habit Tracker -->
+            <article class="proj-card glass-card" data-proj-cat="web"
+                data-pm-title="Habit Tracker"
+                data-pm-img="images/habit-tracker.png"
+                data-pm-desc="Interactive Habit Tracker web app that helps users manage daily routines and boost productivity by tracking task completion consistently with progress indicators and a responsive interface."
+                data-pm-tech="HTML|CSS|JavaScript"
+                data-pm-gh="https://github.com/srivatsan2007/Habit-Tracker"
+                data-pm-live="https://habit-tracker-cyan-ten.vercel.app/">
+                <div class="proj-thumb">
+                    <img src="images/habit-tracker.png" alt="Habit Tracker screenshot" loading="lazy">
+                    <span class="proj-num">04</span>
+                    <div class="proj-overlay">
+                        <a href="https://github.com/srivatsan2007/Habit-Tracker" target="_blank" rel="noopener" class="icon-link" aria-label="Habit Tracker GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://habit-tracker-cyan-ten.vercel.app/" target="_blank" rel="noopener" class="icon-link" aria-label="Habit Tracker Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-top"><span class="proj-cat">Web App · Productivity</span></div>
+                    <h3>Habit Tracker</h3>
+                    <p>Manage daily routines and build consistency with interactive task completion and progress tracking.</p>
+                    <div class="tech-stack">
+                        <span>HTML</span><span>CSS</span><span>JS</span>
+                    </div>
+                    <div class="proj-actions">
+                        <a href="https://habit-tracker-cyan-ten.vercel.app/" target="_blank" rel="noopener" class="btn btn-small"><i class="fas fa-play"></i> Live</a>
+                        <a href="https://github.com/srivatsan2007/Habit-Tracker" target="_blank" rel="noopener" class="btn btn-small btn-secondary"><i class="fab fa-github"></i> Code</a>
+                        <button type="button" class="proj-more" data-proj-open>Details →</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 05: Weather App -->
+            <article class="proj-card glass-card" data-proj-cat="web"
+                data-pm-title="Weather App"
+                data-pm-img="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                data-pm-desc="Real-time Weather App displaying temperature, humidity, and current conditions based on user location or city search through a clean, responsive API-driven interface."
+                data-pm-tech="API|JavaScript|CSS"
+                data-pm-gh="https://github.com/srivatsan2007/weather-app"
+                data-pm-live="https://weather-app-mewp.vercel.app/">
+                <div class="proj-thumb">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Weather App preview" loading="lazy">
+                    <span class="proj-num">05</span>
+                    <div class="proj-overlay">
+                        <a href="https://github.com/srivatsan2007/weather-app" target="_blank" rel="noopener" class="icon-link" aria-label="Weather App GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://weather-app-mewp.vercel.app/" target="_blank" rel="noopener" class="icon-link" aria-label="Weather App Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-top"><span class="proj-cat">Web App · REST API</span></div>
+                    <h3>Weather App</h3>
+                    <p>Real-time weather updates by location or city search with temperature, humidity, and live conditions.</p>
+                    <div class="tech-stack">
+                        <span>API</span><span>JS</span><span>CSS</span>
+                    </div>
+                    <div class="proj-actions">
+                        <a href="https://weather-app-mewp.vercel.app/" target="_blank" rel="noopener" class="btn btn-small"><i class="fas fa-play"></i> Live</a>
+                        <a href="https://github.com/srivatsan2007/weather-app" target="_blank" rel="noopener" class="btn btn-small btn-secondary"><i class="fab fa-github"></i> Code</a>
+                        <button type="button" class="proj-more" data-proj-open>Details →</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 06: ATS Friendly Resume Builder -->
+            <article class="proj-card glass-card" data-proj-cat="web"
+                data-pm-title="ATS Friendly Resume Builder"
+                data-pm-img="images/resumeai.png"
+                data-pm-desc="ATS-Friendly Resume Builder that helps users generate structured, professional resumes optimized for applicant tracking systems with live input formatting and downloadable output."
+                data-pm-tech="HTML|CSS|JavaScript"
+                data-pm-gh="https://github.com/srivatsan2007"
+                data-pm-live="https://resumeai-virid.vercel.app/">
+                <div class="proj-thumb">
+                    <img src="images/resumeai.png" alt="ATS Friendly Resume Builder screenshot" loading="lazy">
+                    <span class="proj-num">06</span>
+                    <div class="proj-overlay">
+                        <a href="https://github.com/srivatsan2007" target="_blank" rel="noopener" class="icon-link" aria-label="Resume Builder GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://resumeai-virid.vercel.app/" target="_blank" rel="noopener" class="icon-link" aria-label="Resume Builder Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-top"><span class="proj-cat">Web App · Tool</span></div>
+                    <h3>ATS Friendly Resume Builder</h3>
+                    <p>Build structured, ATS-optimized resumes with live form formatting and downloadable PDF output.</p>
+                    <div class="tech-stack">
+                        <span>HTML</span><span>CSS</span><span>JS</span>
+                    </div>
+                    <div class="proj-actions">
+                        <a href="https://resumeai-virid.vercel.app/" target="_blank" rel="noopener" class="btn btn-small"><i class="fas fa-play"></i> Live</a>
+                        <a href="https://github.com/srivatsan2007" target="_blank" rel="noopener" class="btn btn-small btn-secondary"><i class="fab fa-github"></i> Code</a>
+                        <button type="button" class="proj-more" data-proj-open>Details →</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 07: Student CGPA / GPA Calculator -->
+            <article class="proj-card glass-card" data-proj-cat="web"
+                data-pm-title="Student CGPA / GPA Calculator"
+                data-pm-img="images/student-cpa calculator.png"
+                data-pm-desc="Responsive Student Grade, GPA, and CGPA Calculator featuring an animated splash screen, dynamic subject input, credit-based GPA computation, multi-semester CGPA tracking, validation, and dark mode toggle."
+                data-pm-tech="HTML|CSS|JavaScript"
+                data-pm-gh="https://github.com/srivatsan2007/student-gpa-calculator"
+                data-pm-live="https://student-gpa-calculator.vercel.app/">
+                <div class="proj-thumb">
+                    <img src="images/student-cpa calculator.png" alt="Student CGPA GPA Calculator screenshot" loading="lazy">
+                    <span class="proj-num">07</span>
+                    <div class="proj-overlay">
+                        <a href="https://github.com/srivatsan2007/student-gpa-calculator" target="_blank" rel="noopener" class="icon-link" aria-label="GPA Calculator GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://student-gpa-calculator.vercel.app/" target="_blank" rel="noopener" class="icon-link" aria-label="GPA Calculator Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-top"><span class="proj-cat">Web App · Academic</span></div>
+                    <h3>Student CGPA / GPA Calculator</h3>
+                    <p>Credit-based GPA computation and multi-semester CGPA tracking with dark mode and validation.</p>
+                    <div class="tech-stack">
+                        <span>HTML</span><span>CSS</span><span>JS</span>
+                    </div>
+                    <div class="proj-actions">
+                        <a href="https://student-gpa-calculator.vercel.app/" target="_blank" rel="noopener" class="btn btn-small"><i class="fas fa-play"></i> Live</a>
+                        <a href="https://github.com/srivatsan2007/student-gpa-calculator" target="_blank" rel="noopener" class="btn btn-small btn-secondary"><i class="fab fa-github"></i> Code</a>
+                        <button type="button" class="proj-more" data-proj-open>Details →</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 08: Vetri Tamil Nadu App -->
+            <article class="proj-card glass-card" data-proj-cat="web"
+                data-pm-title="Vetri Tamil Nadu App"
+                data-pm-img="images/vetri-tamil-nadu.png"
+                data-pm-desc="A comprehensive web application designed for Vetri Tamil Nadu, providing users with essential services, information, and a seamless digital experience tailored to local needs."
+                data-pm-tech="HTML|CSS|JavaScript"
+                data-pm-gh="https://github.com/srivatsan2007/Vetri-Tamil-Nadu-App"
+                data-pm-live="https://vetri-tamil-nadu-app.vercel.app/">
+                <div class="proj-thumb">
+                    <img src="images/vetri-tamil-nadu.png" alt="Vetri Tamil Nadu App screenshot" loading="lazy">
+                    <span class="proj-num">08</span>
+                    <div class="proj-overlay">
+                        <a href="https://github.com/srivatsan2007/Vetri-Tamil-Nadu-App" target="_blank" rel="noopener" class="icon-link" aria-label="Vetri Tamil Nadu App GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://vetri-tamil-nadu-app.vercel.app/" target="_blank" rel="noopener" class="icon-link" aria-label="Vetri Tamil Nadu App Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                <div class="proj-body">
+                    <div class="proj-top"><span class="proj-cat">Web App · Civic</span></div>
+                    <h3>Vetri Tamil Nadu App</h3>
+                    <p>Essential services and information platform delivering a clean digital experience tailored to local needs.</p>
+                    <div class="tech-stack">
+                        <span>HTML</span><span>CSS</span><span>JS</span>
+                    </div>
+                    <div class="proj-actions">
+                        <a href="https://vetri-tamil-nadu-app.vercel.app/" target="_blank" rel="noopener" class="btn btn-small"><i class="fas fa-play"></i> Live</a>
+                        <a href="https://github.com/srivatsan2007/Vetri-Tamil-Nadu-App" target="_blank" rel="noopener" class="btn btn-small btn-secondary"><i class="fab fa-github"></i> Code</a>
+                        <button type="button" class="proj-more" data-proj-open>Details →</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Project Detail Modal -->
+        <div class="pm" id="proj-modal" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title" hidden>
+            <div class="pm-backdrop" data-proj-close></div>
+            <div class="pm-panel">
+                <div class="pm-head">
+                    <span class="pm-dot"></span>
+                    <h3 id="proj-modal-title">Project</h3>
+                    <span class="pm-esc">ESC</span>
+                    <button type="button" class="pm-x" data-proj-close aria-label="Close project details">&times;</button>
+                </div>
+                <div class="pm-body">
+                    <img id="proj-modal-img" class="pm-img loaded" src="" alt="">
+                    <p id="proj-modal-desc" class="pm-desc"></p>
+                    <p class="pm-label">Tech Stack</p>
+                    <div id="proj-modal-chips" class="pm-chips"></div>
+                </div>
+                <div class="pm-foot">
+                    <button type="button" class="pm-close" data-proj-close>← Back to projects</button>
+                    <div class="pm-actions">
+                        <a id="proj-modal-apk" href="#" download class="pm-btn" hidden><i class="fab fa-android"></i> Download APK</a>
+                        <a id="proj-modal-gh" href="#" target="_blank" rel="noopener" class="pm-btn"><i class="fab fa-github"></i> View Source</a>
+                        <a id="proj-modal-live" href="#" target="_blank" rel="noopener" class="pm-btn primary"><i class="fas fa-external-link-alt"></i> Live Project ↗</a>
                     </div>
                 </div>
             </div>
-
-            <!-- Project 9 -->
-            <div class="project-card glass-card reveal hidden-project">
-                <div class="project-img">
-                    <img src="images/expense-tracker.png" alt="Project 11">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/Smart-Expense-Tracker" target="_blank"
-                                class="icon-link"><i class="fab fa-github"></i></a>
-                            <a href="https://smart-expense-tracker-27pg.onrender.com/" target="_blank"
-                                class="icon-link"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>Game</h3>
-                    <p>Managing expenses during monthly budgeting, family planning, or trips with friends can sometimes
-                        become confusing
-                        and stressful. To solve this real-world problem, I developed a full-stack Smart Expense Tracker
-                        Web Application
-                        that helps users track, organize, analyze, and manage their finances efficiently in one place. ✨
-
-                        This application is designed especially for:
-                        👨‍👩‍👧 Families managing monthly budgets
-                        🧑‍🤝‍🧑 Friends splitting trip expenses
-                        🎓 Students tracking daily spending
-                        💼 Professionals monitoring expenses smartly while saving more</p>
-                    <div class="tech-stack">
-
-                        <span>HTML</span>
-                        <span>JS</span>
-                        <span>CSS</span>
-                        <span>FireBase</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="https://github.com/srivatsan2007/Smart-Expense-Tracker" target="_blank"
-                            class="btn btn-small"><i class="fab fa-github"></i> GitHub</a>
-                        <a href="https://smart-expense-tracker-27pg.onrender.com/" target="_blank"
-                            class="btn btn-small btn-secondary"><i class="fas fa-play"></i> Live Demo</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 12 -->
-            <div class="project-card glass-card reveal hidden-project">
-                <div class="project-img">
-                    <img src="images/vibentra.png" alt="Project 4">
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            <a href="https://github.com/srivatsan2007/Vibentra" target="_blank" class="icon-link"><i
-                                    class="fab fa-github"></i></a>
-                            <a href="https://vibentra.vercel.app/" target="_blank" class="icon-link"><i
-                                    class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>Vibentra - Where music connects</h3>
-                    <p>Developed Vibentra, a modern ad-free music streaming application focused on delivering
-                        a seamless and distraction-free listening experience. The app features an intuitive user
-                        interface, music discovery and playback functionality, responsive design, and secure user
-                        authentication. Built with modern web technologies, Vibentra emphasizes performance, user
-                        experience, and clean design to provide uninterrupted music enjoyment.
-                    </p>
-                    <div class="tech-stack">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JS</span>
-                        <span>Android App</span>
-                    </div>
-                    <div class="project-actions vibentra-actions">
-                        <div class="project-actions-row">
-                            <a href="https://github.com/srivatsan2007/Vibentra" target="_blank" class="btn btn-small"><i
-                                    class="fab fa-github"></i> GitHub</a>
-                            <a href="https://vibentra.vercel.app/" target="_blank" class="btn btn-small btn-secondary"><i
-                                    class="fas fa-play"></i> Live Demo</a>
-                        </div>
-                        <a href="app-debug.apk" download="app-debug.apk" class="btn btn-small btn-apk"><i
-                                class="fab fa-android"></i> Download Android APK</a>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </section>
 

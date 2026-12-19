@@ -240,250 +240,155 @@ document.addEventListener('DOMContentLoaded', () => {
         showCategory(skTabs[0].dataset.cat, false);
     }
 
-    // --- Certificates: auto-sliding stack (3s), click the front card to open its Drive link ---
-    const cstage = document.getElementById('cstage');
-    const cstack = document.getElementById('cstack');
-    const cdots = document.getElementById('cdots');
+    // --- Certificates: category filters + fullscreen preview modal ---
+    const certGrid = document.getElementById('cert-grid');
+    const certFilters = [...document.querySelectorAll('.cert-filter')];
+    const certModal = document.getElementById('cert-modal');
 
-    if (cstage && cstack && cdots) {
-        const tidy = (t) => t.replace(/\s+/g, ' ').trim();
-        const certs = [...document.querySelectorAll('.certs-data .project-card')].map((card) => {
-            const img = card.querySelector('.project-img img');
-            const link = card.querySelector('.project-actions a');
-            return {
-                title: tidy(card.querySelector('h3').textContent),
-                img: img ? img.src : '', alt: img ? img.alt : '',
-                href: link ? link.getAttribute('href') : '#',
-                label: link ? tidy(link.textContent) : ''
-            };
-        });
-        const total = certs.length;
-        let cur = 0;
-
-        const ccards = certs.map((it, i) => {
-            const a = document.createElement('a');
-            a.className = 'ccard'; a.href = it.href; a.target = '_blank'; a.rel = 'noopener';
-            a.setAttribute('aria-label', it.title + (it.label ? ' - ' + it.label : ''));
-            const im = document.createElement('img'); im.src = it.img; im.alt = it.alt || it.title; im.draggable = false;
-            const info = document.createElement('div'); info.className = 'cinfo';
-            const t = document.createElement('b'); t.textContent = it.title;
-            const l = document.createElement('span');
-            const ic = document.createElement('i'); ic.className = 'fab fa-google-drive';
-            const lt = document.createElement('em'); lt.textContent = it.label; lt.style.fontStyle = 'normal';
-            l.append(ic, lt); info.append(t, l); a.append(im, info);
-            // Front card opens the Drive link; a card behind it slides to the front first
-            a.addEventListener('click', (e) => { if (i !== cur) { e.preventDefault(); goTo(i); } });
-            cstack.appendChild(a);
-            return a;
-        });
-
-        const dots = certs.map((it, i) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.setAttribute('aria-label', 'Show ' + it.title);
-            b.innerHTML = '<span class="pip"><span class="f"></span></span>';
-            b.addEventListener('click', () => goTo(i));
-            cdots.appendChild(b);
-            return b;
-        });
-
-        function render() {
-            ccards.forEach((c, i) => {
-                const d = (i - cur + total) % total;
-                c.dataset.s = d > 2 ? 'h' : String(d);
-                c.tabIndex = d === 0 ? 0 : -1;
-                c.setAttribute('aria-hidden', d > 2 ? 'true' : 'false');
+    if (certGrid && certFilters.length) {
+        const certCards = [...certGrid.querySelectorAll('.cert-card')];
+        certFilters.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                certFilters.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-selected', String(active));
+                });
+                let idx = 0;
+                certCards.forEach((card) => {
+                    const show = filter === 'all' || card.dataset.category === filter;
+                    card.hidden = !show;
+                    if (show) card.style.setProperty('--i', idx++);
+                });
+                certGrid.classList.remove('swap');
+                void certGrid.offsetWidth;
+                certGrid.classList.add('swap');
             });
-            dots.forEach((b, i) => {
-                b.classList.remove('on');
-                b.removeAttribute('aria-current');
-            });
-            void cdots.offsetWidth; // restart the 3s progress animation
-            dots[cur].classList.add('on');
-            dots[cur].setAttribute('aria-current', 'true');
-        }
-        function goTo(i) { cur = (i + total) % total; render(); }
-
-        // The dot's 3s fill animation drives the autoplay, so hovering (pausing it) also pauses the slider
-        cdots.addEventListener('animationend', (e) => { if (e.target.classList.contains('f')) goTo(cur + 1); });
-
-        let hovering = false, inView = true;
-        const syncPause = () => cstage.classList.toggle('paused', hovering || !inView);
-        cstage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; syncPause(); } });
-        cstage.addEventListener('pointerleave', () => { hovering = false; syncPause(); });
-        cstage.addEventListener('focusin', () => { hovering = true; syncPause(); });
-        cstage.addEventListener('focusout', () => { hovering = false; syncPause(); });
-        new IntersectionObserver((en) => { inView = en[0].isIntersecting; syncPause(); }, { threshold: 0.25 }).observe(cstage);
-
-        const fit = () => { if (ccards[0]) cstack.style.height = Math.round(ccards[0].offsetHeight * 1.18) + 'px'; };
-        fit();
-        window.addEventListener('resize', fit);
-        render();
+        });
     }
 
-    // --- Projects: folder -> fanned cards -> detail popup ---
-    const stage = document.getElementById('folder-stage');
-    const wrap = document.getElementById('folder-wrap');
-    const fcards = document.getElementById('fcards');   // scrolling row
-    const hin = document.getElementById('hrow-in');
-    const papers = document.getElementById('papers');
-    const hprev = document.getElementById('hprev');
-    const hnext = document.getElementById('hnext');
-    const fToggle = document.getElementById('f-toggle');
-    const pm = document.getElementById('pm');
+    if (certModal) {
+        const modalImg = document.getElementById('cert-modal-img');
+        const modalTitle = document.getElementById('cert-modal-title');
+        const modalIssuer = document.getElementById('cert-modal-issuer');
+        const modalMeta = document.getElementById('cert-modal-meta');
+        const modalLink = document.getElementById('cert-modal-link');
+        let lastTrigger = null;
 
-    if (stage && wrap && fcards && hin && fToggle && pm) {
-        const clean = (t) => t.replace(/\s+/g, ' ').trim();
-        // The popup and fan are built from the project cards already in index.html (hidden .projects-data)
-        const items = [...document.querySelectorAll('.projects-data .project-card')].map((card) => {
-            const img = card.querySelector('.project-img img');
-            const links = [...card.querySelectorAll('.project-actions a')];
-            const byIcon = (c) => links.find((l) => l.querySelector(c));
-            const apk = links.find((l) => l.classList.contains('btn-apk'));
-            const get = (a) => (a ? a.getAttribute('href') : '');
-            return {
-                title: clean(card.querySelector('.project-content h3').textContent),
-                desc: clean(card.querySelector('.project-content > p').textContent),
-                img: img ? img.src : '', alt: img ? img.alt : '',
-                tech: [...card.querySelectorAll('.tech-stack span')].map((s) => clean(s.textContent)).filter(Boolean),
-                github: get(byIcon('.fa-github')), live: get(byIcon('.fa-play')),
-                apk: get(apk), apkName: apk ? apk.getAttribute('download') || '' : '',
-                features: (card.dataset.features || '').split('|').map(clean).filter(Boolean)
-            };
-        });
-
-        let isOpen = false, settleTimer, hideTimer, lastFocus = null;
-
-        const cards = items.map((it, i) => {
-            const b = document.createElement('button');
-            b.type = 'button'; b.className = 'fcard'; b.tabIndex = -1;
-            b.setAttribute('aria-label', 'Open project: ' + it.title);
-            b.style.setProperty('--z', i + 1);
-            const im = document.createElement('img'); im.src = it.img; im.alt = ''; im.draggable = false;
-            const ov = document.createElement('span'); ov.className = 'fc-ov';
-            const t = document.createElement('b'); t.textContent = it.title;
-            const s = document.createElement('i'); s.textContent = it.tech.join(' / ');
-            ov.append(t, s); b.append(im, ov);
-            b.addEventListener('click', () => openModal(i, b));
-            hin.appendChild(b);
-            return b;
-        });
-
-        // A few papers peeking out of the closed folder (use the first project images)
-        items.slice(0, 3).forEach((it, k) => {
-            const p = document.createElement('span');
-            p.className = 'paper';
-            p.style.backgroundImage = 'url("' + it.img + '")';
-            p.style.setProperty('--px', [-46, 6, 52][k] + 'px');
-            p.style.setProperty('--pr', [-5, 2, 6][k] + 'deg');
-            papers.appendChild(p);
-        });
-
-        const updateNav = () => {
-            const max = fcards.scrollWidth - fcards.clientWidth;
-            wrap.classList.toggle('can-scroll', max > 4);
-            hprev.disabled = fcards.scrollLeft <= 2;
-            hnext.disabled = fcards.scrollLeft >= max - 2;
+        const openCert = (btn) => {
+            lastTrigger = btn;
+            modalImg.src = btn.dataset.certPreview || '';
+            modalImg.alt = btn.dataset.certTitle || 'Certificate preview';
+            modalTitle.textContent = btn.dataset.certTitle || 'Certificate';
+            modalIssuer.textContent = btn.dataset.certIssuer || '';
+            modalMeta.textContent = btn.dataset.certMeta || '';
+            modalLink.href = btn.dataset.certLink || '#';
+            certModal.hidden = false;
+            document.body.style.overflow = 'hidden';
         };
 
-        // Cards rise out of the folder into one horizontal, scrollable row
-        const layout = () => {
-            const vw = stage.clientWidth, mob = vw < 760;
-            const cw = mob ? Math.min(160, vw * 0.44) : Math.max(150, Math.min(200, vw * 0.15));
-            const ch = Math.round(cw * 1.26), fh = wrap.offsetHeight, rowH = ch + 142;
-            wrap.style.setProperty('--cw', cw + 'px');
-            wrap.style.setProperty('--ch', ch + 'px');
-            wrap.style.setProperty('--rw', vw + 'px');
-            wrap.style.setProperty('--rowh', rowH + 'px');
-            cards.forEach((c, i) => c.style.setProperty('--d', (isOpen ? i * 45 : (cards.length - 1 - i) * 25) + 'ms'));
-            stage.style.height = (isOpen ? Math.max(40, rowH - 0.3 * fh) + fh + 50 : fh + 80) + 'px';
-            updateNav();
+        const closeCert = () => {
+            if (certModal.hidden) return;
+            certModal.hidden = true;
+            document.body.style.overflow = '';
+            if (lastTrigger) lastTrigger.focus();
         };
-        layout();
-        window.addEventListener('resize', layout);
-        fcards.addEventListener('scroll', updateNav, { passive: true });
-        const stepBy = () => Math.max(200, fcards.clientWidth * 0.8);
-        hprev.addEventListener('click', () => fcards.scrollBy({ left: -stepBy(), behavior: 'smooth' }));
-        hnext.addEventListener('click', () => fcards.scrollBy({ left: stepBy(), behavior: 'smooth' }));
 
-        // Mouse drag-to-scroll (touch and trackpads scroll natively)
-        let dragStart = 0, startLeft = 0, dragging = false, moved = false;
-        fcards.addEventListener('pointerdown', (e) => {
-            if (e.pointerType !== 'mouse' || e.button !== 0) return;
-            dragging = true; moved = false; dragStart = e.clientX; startLeft = fcards.scrollLeft;
+        document.querySelectorAll('[data-cert-preview]').forEach((btn) => {
+            btn.addEventListener('click', () => openCert(btn));
         });
-        window.addEventListener('pointermove', (e) => {
-            if (!dragging) return;
-            const dx = e.clientX - dragStart;
-            if (Math.abs(dx) > 5) { moved = true; fcards.classList.add('dragging'); }
-            if (moved) fcards.scrollLeft = startLeft - dx;
+        certModal.querySelectorAll('[data-cert-close]').forEach((el) => {
+            el.addEventListener('click', closeCert);
         });
-        window.addEventListener('pointerup', () => { dragging = false; fcards.classList.remove('dragging'); });
-        fcards.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
-
-        fToggle.addEventListener('click', () => {
-            isOpen = !isOpen;
-            wrap.classList.toggle('open', isOpen);
-            wrap.classList.remove('settled');
-            fToggle.setAttribute('aria-expanded', String(isOpen));
-            fToggle.setAttribute('aria-label', isOpen ? 'Close projects folder' : 'Open projects folder');
-            cards.forEach((c) => { c.tabIndex = isOpen ? 0 : -1; });
-            if (isOpen) fcards.scrollLeft = 0;
-            layout();
-            clearTimeout(settleTimer);
-            settleTimer = setTimeout(() => wrap.classList.add('settled'), 1800);
-        });
-
-        // Detail popup
-        const $ = (id) => document.getElementById(id);
-        function addAction(box, href, icon, label, cls, iconAfter, download) {
-            const a = document.createElement('a');
-            a.className = 'pm-btn ' + cls; a.href = href; a.target = '_blank'; a.rel = 'noopener';
-            if (download) { a.setAttribute('download', download); a.removeAttribute('target'); }
-            const i = document.createElement('i'); i.className = icon;
-            const sp = document.createElement('span'); sp.textContent = label;
-            if (iconAfter) a.append(sp, i); else a.append(i, sp);
-            box.appendChild(a);
-        }
-        function openModal(i, from) {
-            const it = items[i];
-            lastFocus = from;
-            $('pm-title').textContent = it.title;
-            const im = $('pm-img'); im.classList.remove('loaded'); im.onload = () => im.classList.add('loaded'); im.src = it.img; im.alt = it.alt || it.title; if (im.complete) im.classList.add('loaded');
-            $('pm-desc').textContent = it.desc;
-            const chips = $('pm-chips'); chips.textContent = '';
-            it.tech.forEach((t) => { const s = document.createElement('span'); s.textContent = t; chips.appendChild(s); });
-            const fl = $('pm-feat'); fl.textContent = '';
-            it.features.forEach((f) => { const li = document.createElement('li'); li.textContent = f; fl.appendChild(li); });
-            $('pm-feat-wrap').hidden = !it.features.length;
-            const acts = $('pm-actions'); acts.textContent = '';
-            if (it.github) addAction(acts, it.github, 'fab fa-github', 'View Source', '');
-            if (it.apk) addAction(acts, it.apk, 'fab fa-android', 'Download Android APK', '', false, it.apkName || 'app.apk');
-            if (it.live) addAction(acts, it.live, 'fas fa-arrow-right', 'Open Live Project', 'primary', true);
-            $('pm-body').scrollTop = 0;
-            clearTimeout(hideTimer);
-            pm.hidden = false;
-            requestAnimationFrame(() => pm.classList.add('show'));
-            document.documentElement.style.overflow = 'hidden';
-            $('pm-x').focus();
-        }
-        function closeModal() {
-            pm.classList.remove('show');
-            document.documentElement.style.overflow = '';
-            hideTimer = setTimeout(() => { pm.hidden = true; }, 520);
-            if (lastFocus) lastFocus.focus();
-        }
-        pm.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', closeModal));
         document.addEventListener('keydown', (e) => {
-            if (pm.hidden) return;
-            if (e.key === 'Escape') { closeModal(); return; }
-            if (e.key === 'Tab') { // keep focus inside the popup
-                const f = [...pm.querySelectorAll('a[href],button')].filter((x) => x.offsetParent !== null);
-                if (!f.length) return;
-                const first = f[0], last = f[f.length - 1];
-                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            if (e.key === 'Escape' && !certModal.hidden) closeCert();
+        });
+    }
+
+    // --- Projects: category filters + detail modal ---
+    const projGrid = document.getElementById('proj-grid');
+    const projFilters = [...document.querySelectorAll('.proj-filter')];
+    const projModal = document.getElementById('proj-modal');
+
+    if (projGrid && projFilters.length) {
+        const projCards = [...projGrid.querySelectorAll('.proj-card')];
+        projFilters.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.projFilter;
+                projFilters.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-selected', String(active));
+                });
+                let idx = 0;
+                projCards.forEach((card) => {
+                    const show = filter === 'all' || card.dataset.projCat === filter;
+                    card.hidden = !show;
+                    if (show) card.style.setProperty('--i', idx++);
+                });
+                projGrid.classList.remove('swap');
+                void projGrid.offsetWidth;
+                projGrid.classList.add('swap');
+            });
+        });
+    }
+
+    if (projModal) {
+        const pmTitle = document.getElementById('proj-modal-title');
+        const pmImg = document.getElementById('proj-modal-img');
+        const pmDesc = document.getElementById('proj-modal-desc');
+        const pmChips = document.getElementById('proj-modal-chips');
+        const pmGh = document.getElementById('proj-modal-gh');
+        const pmLive = document.getElementById('proj-modal-live');
+        const pmApk = document.getElementById('proj-modal-apk');
+        let lastProjTrigger = null, pmHideTimer;
+
+        const openProj = (card, trigger) => {
+            lastProjTrigger = trigger;
+            pmTitle.textContent = card.dataset.pmTitle || 'Project';
+            pmImg.src = card.dataset.pmImg || '';
+            pmImg.alt = card.dataset.pmTitle || 'Project screenshot';
+            pmDesc.textContent = card.dataset.pmDesc || '';
+            pmChips.textContent = '';
+            (card.dataset.pmTech || '').split('|').filter(Boolean).forEach((t) => {
+                const sp = document.createElement('span');
+                sp.textContent = t;
+                pmChips.appendChild(sp);
+            });
+            pmGh.href = card.dataset.pmGh || '#';
+            pmLive.href = card.dataset.pmLive || '#';
+            if (card.dataset.pmApk) {
+                pmApk.href = card.dataset.pmApk;
+                pmApk.hidden = false;
+            } else {
+                pmApk.hidden = true;
             }
+            clearTimeout(pmHideTimer);
+            projModal.hidden = false;
+            requestAnimationFrame(() => projModal.classList.add('show'));
+            document.documentElement.style.overflow = 'hidden';
+        };
+
+        const closeProj = () => {
+            if (projModal.hidden) return;
+            projModal.classList.remove('show');
+            document.documentElement.style.overflow = '';
+            pmHideTimer = setTimeout(() => { projModal.hidden = true; }, 400);
+            if (lastProjTrigger) lastProjTrigger.focus();
+        };
+
+        document.querySelectorAll('[data-proj-open]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.proj-card');
+                if (card) openProj(card, btn);
+            });
+        });
+        projModal.querySelectorAll('[data-proj-close]').forEach((el) => {
+            el.addEventListener('click', closeProj);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !projModal.hidden) closeProj();
         });
     }
 
